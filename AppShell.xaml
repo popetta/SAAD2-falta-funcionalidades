@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SAAD2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:SAAD2.Views"
+    xmlns:helpers="clr-namespace:SAAD2.Helpers"
+    Shell.BackgroundColor="{DynamicResource PageBackgroundColor}"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.ForegroundColor="{DynamicResource PrimaryTextColor}"
+    Shell.TitleColor="{DynamicResource PrimaryTextColor}">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Fill">
+            <Label
+            Grid.Column="0"
+            FontAttributes="Bold"
+            FontSize="18"
+            Text="{Binding Title, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+            TextColor="{DynamicResource PrimaryTextColor}"
+            VerticalTextAlignment="Center"
+            Margin="10,0,0,0"/>
+
+            <Label
+            x:Name="ThemeIconLabel"
+            FontFamily="FontAwesomeSolid"
+            FontSize="28"
+            HorizontalOptions="End"
+            VerticalOptions="Center"
+            Margin="0,0,15,0"
+            TextColor="{DynamicResource AccentColor}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnThemeIconTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+    </Shell.TitleView>
+
+    
+    <!-- Inicio da criação dos menus tabbar e drawer -->
+    <!-- Inicio da criação dos menus tabbar e drawer -->
+
+    <Shell.FlyoutHeader>
+        <Grid
+    x:Name="flyoutContent"
+    RowDefinitions="120, *, auto">
+            <Grid
+        ColumnDefinitions="auto, *"
+        ColumnSpacing="15"
+        Padding="20, 0">
+                <Border
+            HorizontalOptions="Start" VerticalOptions="Center"
+            WidthRequest="65" HeightRequest="65"
+            
+            StrokeThickness="0">
+                    <Image
+                Source="boneco.png"
+                Aspect="AspectFill"
+                Background="Black"/>
+                </Border>
+
+                <VerticalStackLayout
+            Grid.Column="1"
+            VerticalOptions="Center">
+                    <Label
+                Text="PROFESSOR PROFESSOR"
+                FontSize="19"
+                FontFamily="NunitoSemiBold"
+                TextColor="Black"/>
+                    <Label
+                Text="PROFESSOR_@PROFESSOR"
+                FontSize="13"
+                TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </Shell.FlyoutHeader>
+    <ShellItem Title="Home" Icon="casa.png">
+        <ShellSection Title="Home" Icon="casa.png">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </ShellSection>
+        <ShellSection Title="Matérias" Icon="book.png">
+            <ShellContent ContentTemplate="{DataTemplate views:MateriasPage}" />
+        </ShellSection>
+        <ShellSection Title="Faltas" Icon="people.png">
+            <ShellContent ContentTemplate="{DataTemplate views:FaltasPage}" />
+        </ShellSection>
+        <ShellSection Title="Logout" Icon="utilizador.png" >
+            <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}" />
+        </ShellSection>
+    </ShellItem>
+
+    <ShellItem Title="Matérias" Icon="book.png">
+        <ShellContent ContentTemplate="{DataTemplate views:MateriasPage}"/>
+        <ShellSection Title="Home" Icon="casa.png">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </ShellSection>
+        <ShellSection Title="Faltas" Icon="people.png">
+            <ShellContent ContentTemplate="{DataTemplate views:FaltasPage}" />
+        </ShellSection>
+        <ShellSection Title="Logout" Icon="utilizador.png" >
+            <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}" />
+        </ShellSection>
+    </ShellItem>
+
+    <ShellItem Title="Faltas" Icon="people.png">
+        <ShellContent ContentTemplate="{DataTemplate views:FaltasPage}"/>
+        <ShellSection Title="Home" Icon="casa.png">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </ShellSection>
+        <ShellSection Title="Matérias" Icon="book.png">
+            <ShellContent ContentTemplate="{DataTemplate views:MateriasPage}" />
+        </ShellSection>
+        <ShellSection Title="Logout" Icon="utilizador.png" >
+            <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}" />
+        </ShellSection>
+    </ShellItem>
+
+    <ShellItem Title="Alterar perfil" Icon="usuarios.png">
+        <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}"/>
+        <ShellSection Title="Home" Icon="casa.png">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </ShellSection>
+        <ShellSection Title="Matérias" Icon="book.png">
+            <ShellContent ContentTemplate="{DataTemplate views:MateriasPage}" />
+        </ShellSection>
+        <ShellSection Title="Faltas" Icon="people.png">
+            <ShellContent ContentTemplate="{DataTemplate views:FaltasPage}" />
+        </ShellSection>
+        <ShellSection Title="Logout" Icon="utilizador.png" >
+            <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}" />
+        </ShellSection>
+    </ShellItem>
+
+    <ShellItem Title="Sair da conta" Icon="utilizador.png">
+        <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}"/>
+        <ShellSection Title="Home" Icon="casa.png">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </ShellSection>
+        <ShellSection Title="Matérias" Icon="book.png">
+            <ShellContent ContentTemplate="{DataTemplate views:MateriasPage}" />
+        </ShellSection>
+        <ShellSection Title="Faltas" Icon="people.png">
+            <ShellContent ContentTemplate="{DataTemplate views:FaltasPage}" />
+        </ShellSection>
+    </ShellItem>
+
+    <FlyoutItem Title="Logout" Icon="utilizador.png">
+        <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}" />
+    </FlyoutItem>
+    <!-- Fim da criação dos menus tabbar e drawer -->
+    <!-- Fim da criação dos menus tabbar e drawer -->
+
+    
+    
+    
+</Shell>
